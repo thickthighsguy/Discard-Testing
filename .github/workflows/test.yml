@@ -24,8 +24,6 @@ jobs:
       - name: Check JavaScript syntax
         shell: bash
         run: |
-          while IFS= read -r file; do
-            node --check "$file"
           find . -type f -name '*.js' -o -name '*.mjs' | sort | while IFS= read -r file; do
             node --check "$file"
           done
