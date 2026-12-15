@@ -26,7 +26,9 @@ jobs:
         run: |
           while IFS= read -r file; do
             node --check "$file"
-          done < <(find . -type f \\( -name '*.js' -o -name '*.mjs' \\) -not -path './.git/*' | sort)
+          find . -type f -name '*.js' -o -name '*.mjs' | sort | while IFS= read -r file; do
+            node --check "$file"
+          done
       - name: Validate JSON configuration
         run: |
           python3 -m json.tool release.json >/dev/null
