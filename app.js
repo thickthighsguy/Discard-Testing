@@ -5997,8 +5997,8 @@ document.querySelector("#supabaseSignOut").addEventListener("click", () => runSu
 try {
   const savedSupabaseConfig = JSON.parse(localStorage.getItem("discard-supabase-config") || "null");
   if (!savedSupabaseConfig) {
-    document.querySelector("#supabaseUrl").value = "https://kqzwteibugwepfvbwfyk.supabase.co";
-    document.querySelector("#supabaseAnonKey").value = "sb_publishable_z0zQWb2exHQIdvIm-J_hew_tWBzmwrr";
+    document.querySelector("#supabaseUrl").value = "";
+    document.querySelector("#supabaseAnonKey").value = "";
     localStorage.setItem("discard-supabase-config", JSON.stringify({url:document.querySelector("#supabaseUrl").value,anonKey:document.querySelector("#supabaseAnonKey").value}));
   }
   if (savedSupabaseConfig) {
