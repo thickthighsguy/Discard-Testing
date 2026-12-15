@@ -1,8 +1,26 @@
-# Discard
+# Discard Testing
 
-A Discord-style chat app with local accounts by default and optional Supabase-backed accounts. Migrated accounts use the server for social data and chat; voice/video/screen sharing and live gameplay remain peer-to-peer.
+This is the independent testing copy of Discard. Its loader, release manifest, and update checker read from **this repository**, not the production repository.
 
 **Version 9.1.2**
+
+## Testing-copy setup
+
+- **Auto-updating:** open `discard-loader.html`. It downloads the release pinned by this repository's `release.json` and caches the app for fallback.
+- **Local run:** download this repository as a ZIP, extract the entire folder, and serve it over HTTP:
+  ```sh
+  python3 -m http.server 8000
+  ```
+  Then open `http://localhost:8000`. Keep every companion file and folder in place.
+- **Automated checks:** GitHub Actions runs `node --test tests/*.test.cjs` on pushes and pull requests to `main`.
+
+## Independence boundaries
+
+Local profiles, chats stored on the device, and local game saves do not require the production database. The PeerJS client library is included locally, with the preferred CDN copy tried first; live peer connections still require an internet-accessible signaling service and successful WebRTC connectivity.
+
+Optional server-backed accounts require a separately configured Supabase project and its own schema/storage setup. The app no longer inserts the production project's URL or key automatically. Some optional features also load libraries or fonts from third-party CDNs; those features need network access unless those dependencies are vendored.
+
+The Gemini Worker starter is not deployed by this repository. AI features that use it need a separately deployed worker and secrets. This copy should be treated as a test environment, not as a production service.
 
 ## How to play
 
