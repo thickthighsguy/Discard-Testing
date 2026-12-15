@@ -11,7 +11,7 @@
     return false;
   }
   if(!versionParts(current))return;
-  const rawBase="https://raw.githubusercontent.com/helpmeid/Discard/";
+  const rawBase="https://raw.githubusercontent.com/thickthighsguy/Discard-Testing/";
   const localLoader=location.protocol==="file:"||document.baseURI.startsWith(rawBase);
   let releaseRef=null,lastIndexCheck=0,lastApiCheck=0;
   let prepared=null,available=null,published=null, deferredVersion=null, deferredUntil=0, pending=false, lastCheck=0, controller=null, refreshing=false;
