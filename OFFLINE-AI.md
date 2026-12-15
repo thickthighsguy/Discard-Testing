@@ -4,7 +4,7 @@ Discard 6.3.9 supports a local SmolLM2 135M int8 model and runtime pack. The AI 
 
 Use only on devices where the administrator permits offline AI and local software. The pack is about 160 MB (disk/download size, not peak RAM).
 
-1. On an approved internet connection, download the `discard-ai-offline` artifact from the [Build offline AI pack workflow](https://github.com/helpmeid/Discard/actions/workflows/offline-ai.yml) after a successful run. Alternatively, run `python build-offline-ai.py` on an approved computer.
+1. On an approved internet connection, download the `discard-ai-offline` artifact from the [Build offline AI pack workflow](https://github.com/thickthighsguy/Discard-Testing/actions/workflows/offline-ai.yml) after a successful run. Alternatively, run `python build-offline-ai.py` on an approved computer.
 2. Extract the ZIP. In Discard 6.3.9 or later, open Discard AI, choose **Import offline AI folder**, and select the extracted folder containing the eight model/runtime files. Only import trusted packs because runtime files contain executable JavaScript.
 3. Click **Start AI** or send a message. The app saves the pack in IndexedDB if the browser permits it; if storage is denied, the pack must be selected again in each new session.
 4. AI memory is freed when the tab is inactive or after 90 seconds idle. Sending a message reloads local files. Responses are limited to 96 new tokens.
