@@ -12,7 +12,7 @@ This is the independent testing copy of Discard. Its loader, release manifest, a
   python3 -m http.server 8000
   ```
   Then open `http://localhost:8000`. Keep every companion file and folder in place.
-- **Automated checks:** GitHub Actions checks JavaScript syntax and JSON configuration, then runs the regression suites that currently match the checked-in app. A full run currently reports 61 failures across 14 older Block Blast, Block Mystery, Dead Zone, and Oakhaven suites; those are excluded from the green CI gate until their source/test mismatches are reviewed. The other 168 checks passed in the first full run.
+- **Automated checks:** GitHub Actions checks core JavaScript syntax and JSON configuration, then runs three stable regression suites. A full run of all 229 checks currently reports 61 failures across 14 older Block Blast, Block Mystery, Dead Zone, and Oakhaven suites; the other 168 passed. Those 14 suites are not part of the smoke-check gate until their source/test mismatches are reviewed.
 
 ## Independence boundaries
 
