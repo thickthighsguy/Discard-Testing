@@ -1649,7 +1649,7 @@ async function checkNetworkConnection() {
   const aborter = new AbortController();
   const timeout = window.setTimeout(() => aborter.abort(), 4000);
   try {
-    const response = await fetch("https://raw.githubusercontent.com/helpmeid/Discard/main/README.md?health=" + Date.now(), {
+    const response = await fetch("https://raw.githubusercontent.com/thickthighsguy/Discard-Testing/main/README.md?health=" + Date.now(), {
       method: "GET", cache: "no-store", signal: aborter.signal
     });
     if (!response.ok) throw new Error("Network check failed");
