@@ -2,7 +2,7 @@
 export default {
  async fetch(request, env) {
   const origin=request.headers.get("Origin")||"";
-  const allowed=(env.ALLOWED_ORIGINS||"https://helpmeid.github.io").split(",").map(x=>x.trim()).filter(Boolean);
+  const allowed=(env.ALLOWED_ORIGINS||"https://thickthighsguy.github.io/Discard-Testing").split(",").map(x=>x.trim()).filter(Boolean);
   const cors=allowed.includes(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin","Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Cache-Control":"no-store"}:{};
   const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json",...cors}});
   if(!allowed.includes(origin))return reply({error:"Origin not permitted."},403);
